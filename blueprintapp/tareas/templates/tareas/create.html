@@ -1,0 +1,48 @@
+{% extends 'base.html' %} 
+{% block content %}
+
+<section class="section">
+    <div class="container">
+
+        <h1 class="title has-text-centered">Registro de Tareas</h1>
+       
+        <form action="{{ url_for('bp_tarea.create') }}"method="POST">
+            <!-- Descripción -->
+            <div class="field">
+                <label class="label">Descripción</label>
+                <div class="control">
+                    <input class="input" type="text" name="descripcion" placeholder="Ingrese la descripción" required>
+                </div>
+            </div>
+            <!-- Completado -->
+            <div class="field">
+                <label class="label">Completado</label>
+                <div class="control">
+                    <input type="checkbox" name="completado" value="true">
+                    <span>Marcar como completada</span>
+                </div>
+            
+           
+            <!-- Botones -->
+                <div class="field is-grouped is-justify-content-center mt-5">
+
+                    <div class="control">
+                        <button type="submit" class="button is-info">
+                            Registrar Tarea         
+                        </button>
+                    </div>
+                    <div class="control">
+                        <a href="{{ url_for('bp_miembro.index') }}" class="button is-light">
+                            Cancelar
+                        </a>
+                    </div>
+
+                </div>
+
+         
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

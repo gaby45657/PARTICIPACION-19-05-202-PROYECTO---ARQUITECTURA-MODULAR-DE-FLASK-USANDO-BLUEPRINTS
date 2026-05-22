@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="title is-1 has-text-centered">Listado de tareas</h1>
+<!--En routes estan las funciones a usar-->
+<!--en crear usamos ruta bp_tarea.create-->
+<div>
+    <a href="{{ url_for('bp_tarea.create') }}" class="button is-info">Nueva tarea</a>
+    <a href="{{ url_for('bp_core.index') }}" class="button is-info">Volver al inicio</a>
+</div>
+
+<table class="table is-striped is-hoverable is-fullwidth">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Completado</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in tareas %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.descripcion }}</td>
+            <td>{{ item.completado }}</td>
+            <td>
+                <a href="{{url_for('bp_tarea.update',id=item.id)}}"  class="button is-warning is-active">Editar</a>
+            </td>
+            <td>
+                <a href="{{url_for('bp_tarea.delete',id=item.id)}}" class="button is-danger is-active">Eliminar</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No hay tareas para mostrar.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

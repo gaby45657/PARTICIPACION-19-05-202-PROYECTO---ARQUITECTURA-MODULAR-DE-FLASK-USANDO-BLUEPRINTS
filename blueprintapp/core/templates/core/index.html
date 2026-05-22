@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container">
+
+        <!-- Título -->
+        <div class="has-text-centered mb-6">
+            <h1 class="title is-1 has-text-grey-dark">
+                Página Principal
+            </h1>
+            <p class="subtitle has-text-grey">
+                Sistema de gestión de miembros y tareas
+            </p>
+        </div>
+
+        <!-- Tarjetas -->
+        <div class="columns is-centered is-variable is-5">
+
+            <!-- Miembros -->
+            <div class="column is-4">
+                <div class="card has-shadow">
+                    <div class="card-content has-text-centered">
+                        
+                        <h2 class="title is-4 has-text-dark">
+                            Miembros
+                        </h2>
+
+                        <p class="mb-4 has-text-grey">
+                            Administrar el registro de miembros del sistema.
+                        </p>
+
+                        <a href="{{ url_for('bp_miembro.index') }}"
+                          class="button is-info is-medium is-fullwidth">
+                            Ver Miembros
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tareas -->
+            <div class="column is-4">
+                <div class="card has-shadow">
+                    <div class="card-content has-text-centered">
+
+                        <h2 class="title is-4 has-text-dark">
+                            Tareas
+                        </h2>
+
+                        <p class="mb-4 has-text-grey">
+                            Gestionar las tareas registradas en el sistema.
+                        </p>
+
+                        <a href="{{ url_for('bp_tarea.index') }}"
+                           class="button is-info  is-medium is-fullwidth">
+                            Ver Tareas
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

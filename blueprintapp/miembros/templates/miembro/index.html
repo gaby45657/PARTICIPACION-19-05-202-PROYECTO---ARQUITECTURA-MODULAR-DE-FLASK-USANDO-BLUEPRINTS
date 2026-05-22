@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="title is-1 has-text-centered">Listado de miembros</h1>
+<!--En routes estan las funciones a usar-->
+<!--en crear usamos ruta bp_miembro.create-->
+<div>
+   <a href="{{ url_for('bp_miembro.create') }}" class="button is-info">Nuevo miembro</a>
+   <a href="{{ url_for('bp_core.index') }}" class="button is-info">Volver al inicio</a>
+</div>
+<table class="table is-striped is-hoverable is-fullwidth">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in miembros %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.nombre }}</td>
+            <td>{{ item.email }}</td>
+            <td>
+                <a href="{{url_for('bp_miembro.update',id=item.id)}}"  class="button is-warning is-active">Editar</a>
+            </td>
+            <td>
+                <a href="{{url_for('bp_miembro.delete',id=item.id)}}" class="button is-danger is-active">Eliminar</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No hay miembros para mostrar.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
